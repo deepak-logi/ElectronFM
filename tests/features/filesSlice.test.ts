@@ -1,3 +1,5 @@
+/// <reference types="jest" />
+
 import reducer, {
   beginCreateFolder,
   cancelCreateFolder,
@@ -6,7 +8,6 @@ import reducer, {
   reportError,
   selectItem
 } from '../../src/renderer/src/features/filesSlice'
-
 import type { FilesState } from '../../src/renderer/src/features/filesSlice'
 import type { DirResult, FileEntry } from '../../src/shared/types'
 

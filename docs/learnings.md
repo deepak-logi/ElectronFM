@@ -380,7 +380,7 @@ The `createFolder` thunk follows the same pattern as `loadDirectory`. Its `fulfi
 
 ### Testing slices before wiring the rest
 
-Jest + `ts-jest` in a `jsdom` environment was the lowest-friction starting point. Reducer tests are pure: call the reducer with an action and assert the next state. For thunk-driven cases, `createAsyncThunk` exposes `pending/fulfilled/rejected` action creators, so you can test the `extraReducers` without mocking `window.fileApi` or dispatching async work. The `requestId` stale-response guard in `filesSlice` was the highest-value test because it already caught a real bug during development. The next step is thunk dispatch tests with a real `configureStore` and mocked `window.fileApi`, then component tests with React Testing Library.
+Jest + `ts-jest` in a `jsdom` environment was the lowest-friction starting point. Reducer tests are pure: call the reducer with an action and assert the next state. For thunk-driven cases, `createAsyncThunk` exposes `pending/fulfilled/rejected` action creators, so you can test the `extraReducers` without mocking `window.fileApi` or dispatching async work. The `requestId` stale-response guard in `filesSlice` and `navigationSlice` was the highest-value test because it already caught a real bug during development. The next step is `settingsSlice` reducer tests, then thunk dispatch tests with a real `configureStore` and mocked `window.fileApi`, then component tests with React Testing Library.
 
 ## What I would do differently
 

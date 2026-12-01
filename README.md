@@ -240,8 +240,8 @@ npm run typecheck:test
 Current coverage:
 
 - **Utils** — `tests/utils/format.test.ts` covers `formatSize`.
-- **Reducers** — `tests/features/filesSlice.test.ts` covers `filesSlice` reducers and `loadDirectory`/`createFolder` thunk action handlers, including the `requestId` stale-response guard.
-- **Still pending** — `navigationSlice`/`settingsSlice` reducer tests, thunk dispatch tests with mocked `window.fileApi`, component tests, and main-process handler tests.
+- **Reducers** — `tests/features/filesSlice.test.ts` covers `filesSlice` reducers and `loadDirectory`/`createFolder` thunk action handlers, including the `requestId` stale-response guard. `tests/features/navigationSlice.test.ts` covers navigation reducers, selectors, and `loadDirectory` pending/fulfilled handling including stale-request guards.
+- **Still pending** — `settingsSlice` reducer tests, thunk dispatch tests with mocked `window.fileApi`, component tests, and main-process handler tests.
 
 ## Known limitations
 
@@ -263,7 +263,7 @@ Current coverage:
 - Sort by name, size, or date, plus a Name / Size / Modified header row.
 - Keyboard navigation and shortcuts.
 - Virtualized file list for huge folders.
-- Expand Jest coverage: `navigationSlice`/`settingsSlice` reducers, thunk dispatch tests with mocked `window.fileApi`, component tests with React Testing Library, and main-process handler tests.
+- Expand Jest coverage: `settingsSlice` reducers, thunk dispatch tests with mocked `window.fileApi`, component tests with React Testing Library, and main-process handler tests.
 - Add `typecheck` and `lint` to a CI pipeline.
 - CI builds for macOS, Windows, and Linux, with code signing and notarization.
 
