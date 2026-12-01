@@ -378,6 +378,10 @@ The `createFolder` thunk follows the same pattern as `loadDirectory`. Its `fulfi
 
 `RootState` is inferred from `store`, which is inferred from the reducers. When `SettingsState` was not exported, declaration emit failed with `TS4023` in the editor even though `npm run typecheck` passed, because the scripts use `--noEmit`. Exporting the state interfaces (`SettingsState`, `NavigationState`, `FilesState`) fixed it. This is the second time the editor and CLI checked different configurations — the first was `TS5055` from `composite` without `outDir`.
 
+### Testing slices before wiring the rest
+
+Jest + `ts-jest` in a `jsdom` environment was the lowest-friction starting point. Reducer tests are pure: call the reducer with an action and assert the next state. For thunk-driven cases, `createAsyncThunk` exposes `pending/fulfilled/rejected` action creators, so you can test the `extraReducers` without mocking `window.fileApi` or dispatching async work. The `requestId` stale-response guard in `filesSlice` was the highest-value test because it already caught a real bug during development. The next step is thunk dispatch tests with a real `configureStore` and mocked `window.fileApi`, then component tests with React Testing Library.
+
 ## What I would do differently
 
 1. **Write the props contract before the component.** A small table of prop names, types, and purpose would have prevented the Toolbar signature bug.
@@ -397,7 +401,7 @@ The `createFolder` thunk follows the same pattern as `loadDirectory`. Its `fulfi
 - Can I enable `sandbox: true` and still keep the preload simple?
 - How do Windows and Linux path handling differ from macOS in practice?
 - What is the cleanest way to add code signing and notarization to a CI pipeline?
-- What is worth testing first: the IPC handlers, the React components, or both?
+- What is worth testing next after reducers: thunk dispatch with a mocked `window.fileApi`, components with React Testing Library, or main-process IPC handlers?
 - Should hidden-file detection also honour the Windows hidden attribute, not just the POSIX dot prefix?
 - Should `typecheck` and `lint` run in a pre-commit hook or CI?
 - Should the shared `FileEntry` type live in `src/shared` or be generated from the IPC schema?

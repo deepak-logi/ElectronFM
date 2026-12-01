@@ -84,6 +84,10 @@ This starts electron-vite, opens the app window, and enables hot reload for the 
 | `npm run typecheck`      | Type-check main/preload **and** the renderer    |
 | `npm run typecheck:node` | Type-check only `src/main` + `src/preload`      |
 | `npm run typecheck:web`  | Type-check only the React renderer              |
+| `npm run typecheck:test` | Type-check test files                           |
+| `npm test`               | Run Jest unit tests                             |
+| `npm run test:watch`     | Run Jest in watch mode                          |
+| `npm run test:coverage`  | Run Jest with coverage report                   |
 | `npm run format`         | Format all files with Prettier                  |
 | `npm run build`          | Compile main, preload, and renderer into `out/` |
 | `npm run start`          | Preview the compiled app from `out/`            |
@@ -222,6 +226,23 @@ npm run build:mac
 
 Builds are currently **unsigned** and **not notarized**. Locally built apps run fine; a shared build may trigger macOS Gatekeeper and need a right-click → **Open** (or removal of the quarantine flag). Distribution would require an Apple Developer ID certificate and notarization.
 
+## Testing
+
+Unit tests use Jest + `ts-jest` in a `jsdom` environment, with React Testing Library installed for component tests.
+
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+npm run typecheck:test
+```
+
+Current coverage:
+
+- **Utils** — `tests/utils/format.test.ts` covers `formatSize`.
+- **Reducers** — `tests/features/filesSlice.test.ts` covers `filesSlice` reducers and `loadDirectory`/`createFolder` thunk action handlers, including the `requestId` stale-response guard.
+- **Still pending** — `navigationSlice`/`settingsSlice` reducer tests, thunk dispatch tests with mocked `window.fileApi`, component tests, and main-process handler tests.
+
 ## Known limitations
 
 - No search, filter, or sort.
@@ -230,7 +251,7 @@ Builds are currently **unsigned** and **not notarized**. Locally built apps run 
 - Large folders are read with one `fs.stat` per entry and rendered without virtualization, so very large directories may feel slow.
 - Symlinked directories are followed for navigation, but symlink loops are not specially handled.
 - Permission errors are shown as an error message; there is no retry button.
-- No automated tests yet.
+- Automated test coverage is still limited; Jest is configured, but thunk dispatch, component, and main-process handler coverage is incomplete.
 - Type errors are only reported by `npm run typecheck`, not by `npm run build`.
 - Only macOS has been tested.
 - In development the macOS Dock tooltip says **Electron**; the packaged app shows **FileManager**. `app.setName()` changes Electron's internal name but not the OS-supplied Dock label, which comes from `Electron.app`'s `Info.plist` in dev.
@@ -242,7 +263,7 @@ Builds are currently **unsigned** and **not notarized**. Locally built apps run 
 - Sort by name, size, or date, plus a Name / Size / Modified header row.
 - Keyboard navigation and shortcuts.
 - Virtualized file list for huge folders.
-- Automated tests for the main-process handlers and React components.
+- Expand Jest coverage: `navigationSlice`/`settingsSlice` reducers, thunk dispatch tests with mocked `window.fileApi`, component tests with React Testing Library, and main-process handler tests.
 - Add `typecheck` and `lint` to a CI pipeline.
 - CI builds for macOS, Windows, and Linux, with code signing and notarization.
 
