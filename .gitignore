@@ -22,3 +22,5 @@ release/
 # OS & Editor
 .DS_Store
 .vscode/
+
+docs/deck-redesign
