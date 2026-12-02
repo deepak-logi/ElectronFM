@@ -126,9 +126,7 @@ describe('createFolder thunk', () => {
 
     const store = makeStore()
     store.dispatch(beginCreateFolder())
-    const result = await store
-      .dispatch(createFolder({ parentPath: '/a', name: 'Notes' }))
-      .unwrap()
+    const result = await store.dispatch(createFolder({ parentPath: '/a', name: 'Notes' })).unwrap()
 
     expect(result).toBe('/a/Notes')
     expect(create).toHaveBeenCalledWith('/a', 'Notes')

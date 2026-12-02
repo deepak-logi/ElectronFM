@@ -242,7 +242,8 @@ Current coverage:
 - **Utils** — `tests/utils/format.test.ts` covers `formatSize`.
 - **Reducers** — `tests/features/filesSlice.test.ts` covers `filesSlice` reducers and `loadDirectory`/`createFolder` thunk action handlers, including the `requestId` stale-response guard. `tests/features/navigationSlice.test.ts` covers navigation reducers, selectors, and `loadDirectory` pending/fulfilled handling including stale-request guards. `tests/features/settingsSlice.test.ts` covers `showHidden`, `themeFamily`, and `systemAccent` reducers.
 - **Thunks** — `tests/features/filesThunks.test.ts` dispatches `loadDirectory` and `createFolder` through a real `configureStore` with mocked `window.fileApi`. It covers bridge arguments, loading state, success/failure paths (with and without `.unwrap()`), the `requestId` stale-response guard under concurrent dispatches, and the create-folder input-row lifecycle.
-- **Still pending** — component tests and main-process handler tests.
+- **Components** — `tests/components/` contains React Testing Library tests for the five presentational components: `Toolbar`, `FileItem`, `FileList`, `NewFolderRow`, and `DetailsPanel`. They render with props only (no Redux `Provider`) and cover buttons, breadcrumbs, selection/open/context-menu events, the empty and creating-folder states, input commit/cancel paths, and the details/reveal UI.
+- **Still pending** — `App.tsx` integration smoke test and main-process handler tests.
 
 ## Known limitations
 
@@ -264,7 +265,7 @@ Current coverage:
 - Sort by name, size, or date, plus a Name / Size / Modified header row.
 - Keyboard navigation and shortcuts.
 - Virtualized file list for huge folders.
-- Expand Jest coverage: component tests with React Testing Library and main-process handler tests.
+- Expand Jest coverage: an `App.tsx` integration smoke test with a real `Provider` and main-process handler tests.
 - Add `typecheck` and `lint` to a CI pipeline.
 - CI builds for macOS, Windows, and Linux, with code signing and notarization.
 
