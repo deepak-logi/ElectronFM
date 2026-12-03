@@ -77,14 +77,7 @@ describe('FileList', () => {
     const onOpen = jest.fn()
     const onShowMenu = jest.fn()
 
-    render(
-      <FileList
-        {...baseProps}
-        onSelect={onSelect}
-        onOpen={onOpen}
-        onShowMenu={onShowMenu}
-      />
-    )
+    render(<FileList {...baseProps} onSelect={onSelect} onOpen={onOpen} onShowMenu={onShowMenu} />)
 
     await user.click(screen.getByRole('option', { name: 'notes.txt' }))
     await user.dblClick(screen.getByRole('option', { name: 'Projects' }))

@@ -1,5 +1,6 @@
 /// <reference types="jest" />
 
+import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import DetailsPanel from '../../src/renderer/src/components/DetailsPanel'
@@ -28,9 +29,7 @@ describe('DetailsPanel', () => {
     render(<DetailsPanel item={null} onReveal={jest.fn()} />)
 
     expect(screen.getByText('Select a file to see its details.')).toBeInTheDocument()
-    expect(
-      screen.queryByRole('button', { name: 'Reveal in file manager' })
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Reveal in file manager' })).not.toBeInTheDocument()
   })
 
   it('shows the file name, type, size, date and path', () => {
